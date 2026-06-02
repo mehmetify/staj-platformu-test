@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-color: #0B0F19; /* Very dark background */
+    --surface-color: #151B2B; /* Slightly lighter surface */
+    --surface-hover: #1E293B;
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --accent-color: #6366f1; /* Indigo */
+    --accent-hover: #818cf8;
+    --accent-glow: rgba(99, 102, 241, 0.4);
+    --border-color: #2e3c54;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.2);
+    --shadow-md: 0 8px 16px rgba(0,0,0,0.3);
+    --shadow-lg: 0 16px 32px rgba(0,0,0,0.4);
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 18% 22%, rgba(99, 102, 241, 0.13) 0%, transparent 48%),
+        radial-gradient(ellipse at 82% 78%, rgba(139, 92, 246, 0.11) 0%, transparent 48%),
+        radial-gradient(ellipse at 55% 5%,  rgba(59, 130, 246, 0.07) 0%, transparent 35%),
+        linear-gradient(145deg, #080c18 0%, #11092a 38%, #0c1525 65%, #080c18 100%) !important;
+    color: var(--text-primary) !important;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Animasyonlu arka plan parıltısı */
+body::before {
+    content: '';
+    position: fixed;
+    top: -30%;
+    left: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.07) 0%, transparent 65%);
+    border-radius: 50%;
+    animation: bgFloat1 18s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+}
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -20%;
+    right: -15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.07) 0%, transparent 65%);
+    border-radius: 50%;
+    animation: bgFloat2 22s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+}
+@keyframes bgFloat1 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(60px, 80px) scale(1.15); }
+}
+@keyframes bgFloat2 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-50px, -60px) scale(1.12); }
+}
+/* Tüm içeriğin z-index'i bg'nin üstünde olsun */
+.navbar, .container, .auth-container, .modal { position: relative; z-index: 1; }
+
+/* Navigasyon Çubuğu */
+.navbar {
+    background: rgba(21, 27, 43, 0.8) !important;
+    padding: 15px 0;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: none !important;
+}
+.nav-container {
+    max-width: 1000px; margin: 0 auto; display: flex;
+    justify-content: space-between; align-items: center; padding: 0 20px;
+}
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--text-primary) !important; text-decoration: none; text-shadow: none !important; letter-spacing: -0.5px; display: flex; align-items: center; gap: 12px; }
+.logo-img { height: 36px; width: auto; object-fit: contain; border-radius: 6px; }
+.logo span { color: var(--accent-color) !important; }
+.nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--text-secondary) !important; font-weight: 500; transition: color 0.3s; }
+.nav-links a:hover { color: var(--text-primary) !important; }
+.btn-nav {
+    background: var(--accent-color) !important; color: #fff !important; padding: 8px 18px; border-radius: 8px;
+    transition: all 0.2s ease !important; font-weight: 600; box-shadow: 0 4px 12px var(--accent-glow) !important;
+}
+.btn-nav:hover { background: var(--accent-hover) !important; transform: translateY(-2px); box-shadow: 0 6px 16px var(--accent-glow) !important; }
+
+/* Auth Konteynır (Login & Register) */
+.auth-container { display: flex; justify-content: center; align-items: center; min-height: 90vh; padding: 20px; }
+.auth-box {
+    background: var(--surface-color) !important; padding: 40px 30px; border-radius: 16px; width: 100%; max-width: 450px;
+    box-shadow: var(--shadow-lg) !important; border: 1px solid var(--border-color);
+}
+.auth-tabs { display: flex; gap: 10px; margin-bottom: 25px; background: var(--bg-color); padding: 5px; border-radius: 10px; }
+.tab {
+    flex: 1; padding: 10px; text-align: center; border-radius: 8px; cursor: pointer; color: var(--text-secondary) !important; font-weight: 600;
+    transition: 0.3s; box-shadow: none !important;
+}
+.tab.active { background: var(--surface-color) !important; color: var(--accent-color) !important; box-shadow: var(--shadow-sm) !important; }
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-secondary) !important; font-size: 0.95rem; }
+.input-group input, .search-input, .filter-select, textarea {
+    width: 100% !important; padding: 14px !important; border: 1px solid var(--border-color) !important; border-radius: 8px !important; outline: none !important; background: var(--bg-color) !important; color: var(--text-primary) !important;
+    font-size: 1rem !important; transition: border-color 0.3s, box-shadow 0.3s !important; box-shadow: none !important;
+}
+.input-group input:focus, .search-input:focus, .filter-select:focus, textarea:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 3px var(--accent-glow) !important;
+}
+.btn-primary {
+    width: 100%; padding: 14px; background: var(--accent-color) !important; color: #fff !important; font-size: 1.1rem;
+    border: none !important; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 15px;
+    transition: all 0.2s ease !important; box-shadow: 0 4px 12px var(--accent-glow) !important;
+}
+.btn-primary:hover { background: var(--accent-hover) !important; transform: translateY(-2px); box-shadow: 0 6px 16px var(--accent-glow) !important; }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { background: var(--surface-hover) !important; color: var(--text-secondary) !important; cursor: not-allowed; transform: none; box-shadow: none !important; }
+
+/* İlan Listeleme */
+.container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+.page-title { color: var(--text-primary) !important; margin-bottom: 25px; text-align: center; font-size: 2.2rem; font-weight: 700; letter-spacing: -0.5px; text-shadow: none !important; }
+.search-filter-section { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+.search-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    background: linear-gradient(145deg, #171e30, #121929) !important;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 6px 6px 14px rgba(0,0,0,0.45), -1px -1px 5px rgba(255,255,255,0.03), inset 0 1px 0 rgba(255,255,255,0.04) !important;
+    border: 1px solid var(--border-color);
+}
+.filters {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.filters .filter-select { flex: 1; min-width: 180px; }
+.search-input { flex: 2; width: 100%; } .filter-select { flex: 1; cursor: pointer; }
+.job-card {
+    background: linear-gradient(145deg, #171e30, #121929) !important;
+    padding: 25px; border-radius: 16px; margin-bottom: 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 6px 6px 14px rgba(0,0,0,0.45), -1px -1px 5px rgba(255,255,255,0.03), inset 0 1px 0 rgba(255,255,255,0.04) !important;
+    border: 1px solid var(--border-color); transition: all 0.3s ease !important;
+}
+.job-card:hover { transform: translateY(-4px) !important; box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(99,102,241,0.10) !important; border-color: var(--accent-color); }
+.job-info h3 { margin-bottom: 8px; color: var(--text-primary); font-size: 1.3rem; font-weight: 600; }
+.job-info p { color: var(--text-secondary); font-size: 0.95rem; }
+.job-date { color: var(--accent-color) !important; font-size: 0.85rem; margin-top: 12px; display: inline-block; background: rgba(99, 102, 241, 0.1) !important; padding: 5px 12px; border-radius: 20px; font-weight: 600; }
+.btn-details {
+    padding: 10px 20px; border: 1px solid var(--border-color) !important; color: var(--text-primary) !important; background: var(--bg-color) !important;
+    border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.2s ease !important; box-shadow: none !important;
+}
+.btn-details:hover { background: var(--surface-hover) !important; border-color: var(--accent-color) !important; color: var(--accent-color) !important; }
+.loading { text-align: center; color: var(--text-secondary); font-size: 1.1rem; padding: 20px; }
+
+/* Modal Stilleri */
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(11, 15, 25, 0.85); align-items: center; justify-content: center; backdrop-filter: blur(8px);
+}
+.modal-content {
+    background: var(--surface-color) !important; padding: 40px; border-radius: 20px; max-width: 550px; width: 90%;
+    position: relative; box-shadow: var(--shadow-lg) !important; border: 1px solid var(--border-color);
+}
+.close-btn {
+    position: absolute; top: 20px; right: 25px; font-size: 28px; font-weight: bold; color: var(--text-secondary); cursor: pointer; transition: 0.3s;
+}
+.close-btn:hover { color: #ef4444; transform: rotate(90deg); }
+.modal-company { color: var(--text-secondary); font-weight: 500; margin-bottom: 15px; margin-top: 5px; font-size: 1.1rem; }
+.modal-detail-text { color: var(--text-primary); line-height: 1.7; margin-bottom: 25px; font-size: 1.05rem; }
+
+/* Profil Sayfası Stilleri */
+.profile-card {
+    background: linear-gradient(145deg, #171e30, #121929) !important;
+    padding: 40px; border-radius: 16px;
+    box-shadow: 8px 8px 18px rgba(0,0,0,0.5), -1px -1px 6px rgba(255,255,255,0.03), inset 0 1px 0 rgba(255,255,255,0.04) !important;
+    border: 1px solid var(--border-color);
+}
+.profile-info p { font-size: 1.1rem; color: var(--text-secondary) !important; margin-bottom: 15px; }
+.profile-info strong { color: var(--text-primary) !important; display: inline-block; width: 120px; font-weight: 600; }
+hr { border-color: var(--border-color) !important; }
+
+/* Buton ve Link düzeltmeleri (inline stilleri ezmek için) */
+a, span, p, h1, h2, h3, div {
+    font-family: 'Outfit', sans-serif !important;
+}
+button[style*="color: #ef4444"], a.btn-details[style*="color: #ef4444"] {
+    color: #ef4444 !important; border-color: #ef4444 !important; background: transparent !important;
+}
+button[style*="color: #ef4444"]:hover, a.btn-details[style*="color: #ef4444"]:hover {
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+a[style*="color: #2563EB"] {
+    color: var(--accent-color) !important;
+}
